@@ -285,6 +285,7 @@ def main():
     page = head + tpl.replace('<header class="band">', '</head><body><header class="band">') + "\n</body></html>\n"
     open("index.html", "w", encoding="utf-8").write(page)
     open("calendar.ics", "w", encoding="utf-8", newline="").write(make_ics(events))
+    make_pages(bool(CFG.get("noindex", True)))
     print("built", len(events), "events", status)
 
 
@@ -338,6 +339,85 @@ def make_ics(events):
         L.append("END:VEVENT")
     L.append("END:VCALENDAR")
     return "\r\n".join(fold(x) for x in L) + "\r\n"
+
+
+PAGE_CSS = """:root{--bg:#f4f6f1;--surface:#ffffff;--ink:#12251d;--muted:#52665c;--line:#d5ddd3;--accent:#00563f;--gold:#c7a867;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--surface:#1d2125;--ink:#eceff1;--muted:#a3aeb4;--line:#30363b;--accent:#3dcf8e;--gold:#d8bb7e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--surface:#1d2125;--ink:#eceff1;--muted:#a3aeb4;--line:#30363b;--accent:#3dcf8e;--gold:#d8bb7e;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Public Sans',system-ui,sans-serif}
+header{background:var(--surface);border-bottom:2px solid var(--gold)}
+.in{max-width:760px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px))}
+header .in{padding-block:22px}
+h1{font:700 30px/1.2 'Source Serif 4',Georgia,serif;margin:6px 0 0;text-wrap:balance}
+h2{font:700 21px/1.3 'Source Serif 4',Georgia,serif;margin:30px 0 6px}
+a{color:var(--accent)}
+.back{font-weight:600;font-size:15px}
+ul{padding-left:22px}li{margin:6px 0}
+.upd{color:var(--muted);font-size:15px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+"""
+
+
+def page_shell(title, body, noindex):
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            + robots + "<title>" + title + ' | Toluca Lake Community Calendar</title><link rel="stylesheet" href="fonts/fonts.css"><style>'
+            + PAGE_CSS + '</style><script>try{var t=localStorage.getItem("tlcal-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body>'
+            '<header><div class="in"><a class="back" href="./">&larr; Back to the calendar</a><h1>' + title + '</h1></div></header>'
+            '<main><div class="in">' + body + '</div></main>'
+            '<footer><div class="in">A Project of the Toluca Lake Chamber of Commerce<br><a href="./">Calendar</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="privacy.html">Privacy</a></div></footer>'
+            "</body></html>\n")
+
+
+def make_pages(noindex):
+    em = CFG["contact_email"]
+    pub = CFG["publisher"]
+    today = datetime.now(LA).strftime("%B %-d, %Y")
+    acc = f"""<p class="upd">Last reviewed {today}.</p>
+<p>The {pub} wants everyone in the community to be able to use this calendar. We are working to make it usable with a keyboard, a screen reader, a phone, and magnified text, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
+<h2>What we have done</h2>
+<ul>
+<li>The calendar, the filters, the event details and the add-event form are built to work with a keyboard, and the item you are on is outlined.</li>
+<li>Pages use headings, landmarks and labeled buttons so a screen reader can move through them.</li>
+<li>Each day on the month grid is announced with its date and the number of events. On a phone, the event count is shown as text, so the colored dots are never the only signal.</li>
+<li>The name of the group that posted each event is always written out. Color is never the only way to tell them apart.</li>
+<li>Text and controls were checked for color contrast, in both light and dark mode.</li>
+<li>The page adjusts to phone widths and to larger text, and it has a light and dark mode switch.</li>
+<li>Flyer images have alt text that names the event, and the key details (date, time and place) are also given as text.</li>
+<li>All fonts are served from this site.</li>
+</ul>
+<h2>Limits we know about</h2>
+<ul>
+<li>Event titles, times, places and flyers come from other organizations, such as the Chamber, the Toluca Lake HOA and the Greater Toluca Lake Neighborhood Council. We do not control their content. A flyer is an image, and some details may appear only inside the image.</li>
+<li>We test with automated tools and with keyboard-only use. We have not yet had the calendar reviewed by people who use screen readers every day, and we would welcome that feedback.</li>
+<li>Links to Google Maps and to the Google and Outlook calendars open other websites, which have their own accessibility.</li>
+</ul>
+<h2>Tell us about a problem</h2>
+<p>If something on this site is hard to use, or you need an event's details in another form, please email <a href="mailto:{em}">{em}</a>. Tell us the page, what you were trying to do, and what got in the way. We aim to reply within five business days.</p>
+<p>This statement describes our effort and is not a guarantee that every part of the site meets every guideline.</p>"""
+    prv = f"""<p class="upd">Last reviewed {today}.</p>
+<p>This calendar is a project of the {pub}. We collect as little information as we can.</p>
+<h2>What we do not do</h2>
+<ul>
+<li>We do not use cookies, tracking, analytics, advertising, or user accounts.</li>
+<li>We do not ask you to sign in, and we do not collect your name, email address or location.</li>
+<li>The fonts are served from this site, so your browser does not contact any other company to show the page.</li>
+</ul>
+<h2>What stays on your device</h2>
+<p>If you switch between light and dark mode, your browser remembers your choice on your own device. We never receive it.</p>
+<h2>Our web host</h2>
+<p>This site is hosted by GitHub Pages. Like any web host, GitHub may log technical information about visits, such as your IP address, for security and operations. We do not receive or use those logs. You can read GitHub's privacy statement at <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">docs.github.com</a>.</p>
+<h2>Links to other sites</h2>
+<p>When you choose to open a map, add an event to your Google or Outlook calendar, or visit an event page, you leave this site. Those sites have their own privacy practices.</p>
+<h2>Subscribing to the calendar</h2>
+<p>If you subscribe in your own calendar app, your app downloads our calendar file from time to time. We do not keep a list of subscribers.</p>
+<h2>Submitting an event</h2>
+<p>The "Add your event" form on this page does not send anything anywhere yet. If that changes, we will say here what is collected and why before it starts.</p>
+<h2>Questions</h2>
+<p>Email <a href="mailto:{em}">{em}</a>.</p>"""
+    open("accessibility.html", "w", encoding="utf-8").write(page_shell("Accessibility", acc, noindex))
+    open("privacy.html", "w", encoding="utf-8").write(page_shell("Privacy", prv, noindex))
 
 
 if __name__ == "__main__":
