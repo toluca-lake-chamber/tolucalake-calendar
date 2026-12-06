@@ -1,0 +1,9 @@
+{
+ "feeds": {
+  "chamber": "https://tolucalakechamber.com/events.ics",
+  "hoa": "https://tolucalakehoa.org/events/?ical=1",
+  "gtlnc": "https://www.gtlnc.org/events/?ical=1"
+ },
+ "sheet_id": "",
+ "noindex": true
+}
