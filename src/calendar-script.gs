@@ -12,7 +12,7 @@ var FLYER_FOLDER_NAME = "Calendar flyers";
 var MAX_PER_HOUR = 30;      // all submissions together
 var MAX_PER_EMAIL_DAY = 5;  // per email address per day
 
-var EVENT_COLS = ["Title", "Date", "Start time", "End time", "End date", "Place", "Link", "Group", "Featured", "Status",
+var EVENT_COLS = ["Title", "Date", "Start time", "End time", "End date", "Place", "Link", "Group", "Status",
                   "Flyer link", "Feature requested", "Submitted"];
 // The Sheet is viewable by link, so names and emails are never written to it. They go in the email
 // and in a separate private spreadsheet ("Calendar submissions (private)") that this script creates.

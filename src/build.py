@@ -453,7 +453,7 @@ def make_pages(noindex):
     pub = CFG["publisher"]
     today = CFG.get("pages_reviewed", "December 6, 2026")
     acc = f"""<p class="upd">Last reviewed {today}.</p>
-<p>The {pub} wants everyone in the community to be able to use this calendar. We are working to make it usable with a keyboard, a screen reader, a phone, and magnified text, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
+<p>We want everyone in the community to be able to use this calendar. We are working to make it usable with a keyboard, a screen reader, a phone, and magnified text, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
 <h2>What we have done</h2>
 <ul>
 <li>The calendar, the filters, the event details and the add-event form are built to work with a keyboard, and the item you are on is outlined.</li>
@@ -475,13 +475,13 @@ def make_pages(noindex):
 <p>If something on this site is hard to use, or you need an event's details in another form, please email <a href="mailto:{em}">{em}</a>. Tell us the page, what you were trying to do, and what got in the way. We aim to reply within five business days.</p>
 <p>This statement describes our effort and is not a guarantee that every part of the site meets every guideline.</p>"""
     if CFG.get("submit_url"):
-        sub_text = ("<p>If you use the \"Add your event\" form, we collect the event details you enter (name, date, time, place and link), your name, your email address, and a flyer image if you attach one. We use your name and email only so the Chamber can contact you about the event. They are never shown on the calendar.</p>"
-                    "<p>Your submission is sent to a Google Apps Script run by the Chamber. It is stored in the Chamber's Google Sheet and Google Drive and emailed to the Chamber administrator, who reviews it before anything is published. Event details and a flyer you send become public if the Chamber approves the event. Your name and email stay in a private spreadsheet. We keep submissions for as long as the calendar needs them, and you can ask us to delete yours at any time.</p>"
+        sub_text = ("<p>If you use the \"Add your event\" form, we collect the event details you enter (name, date, time, place and link), your name, your email address, and a flyer image if you attach one. We use your name and email only so we can contact you about the event. They are never shown on the calendar.</p>"
+                    "<p>Your submission is sent to a Google Apps Script that we run. It is stored in our Google Sheet and Google Drive and emailed to the person who reviews submissions, before anything is published. Event details and a flyer you send become public if we approve the event. Your name and email stay in a private spreadsheet. We keep submissions for as long as the calendar needs them, and you can ask us to delete yours at any time.</p>"
                     "<p>The form also has a hidden field and a per-hour limit to catch automated spam.</p>")
     else:
         sub_text = "<p>The \"Add your event\" form on this page does not send anything anywhere yet. If that changes, we will say here what is collected and why before it starts.</p>"
     prv = f"""<p class="upd">Last reviewed {today}.</p>
-<p>This calendar is a project of the {pub}. We collect as little information as we can.</p>
+<p>This calendar is a community project. We collect as little information as we can.</p>
 <h2>What we do not do</h2>
 <ul>
 <li>We do not use cookies, tracking, analytics, advertising, or user accounts.</li>
