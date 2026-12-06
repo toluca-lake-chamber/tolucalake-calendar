@@ -1,4 +1,26 @@
 [
- {"src":"chamber","title":"Chamber Board Meeting","nth":2,"dow":1,"time":null,"etime":null,"place":"","url":"","skip":[12]},
- {"src":"gtlnc","title":"Board Meeting","nth":3,"dow":1,"time":"18:30","etime":null,"place":"Toluca Lake Elementary School, 4840 Cahuenga Boulevard, Toluca Lake","url":"https://www.gtlnc.org/events/","skip":[]}
+ {
+  "src": "chamber",
+  "title": "Chamber Board Meeting",
+  "nth": 2,
+  "dow": 1,
+  "time": "17:30",
+  "etime": "19:00",
+  "place": "",
+  "url": "",
+  "skip": [
+   12
+  ]
+ },
+ {
+  "src": "gtlnc",
+  "title": "Board Meeting",
+  "nth": 3,
+  "dow": 1,
+  "time": "18:30",
+  "etime": null,
+  "place": "Toluca Lake Elementary School, 4840 Cahuenga Boulevard, Toluca Lake",
+  "url": "https://www.gtlnc.org/events/",
+  "skip": []
+ }
 ]

@@ -28,7 +28,8 @@
 "s": "ok",
 "t": "Invitation says Monday, December 7, 2026. That date is a Monday.",
 "by": "invitation"
-}
+},
+"featured": true
 },
 {
 "src": "hoa",
