@@ -434,7 +434,7 @@ def page_shell(title, body, noindex):
             + PAGE_CSS + '</style><script>try{var t=localStorage.getItem("tlcal-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body>'
             '<header><div class="in"><a class="back" href="./">&larr; Back to the calendar</a><h1>' + title + '</h1></div></header>'
             '<main><div class="in">' + body + '</div></main>'
-            '<footer><div class="in">A Project of the Toluca Lake Chamber of Commerce<br><a href="./">Calendar</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="privacy.html">Privacy</a></div></footer>'
+            '<footer><div class="in">A Project of the <a href="https://tolucalakechamber.com/">Toluca Lake Chamber of Commerce</a><br><a href="./">Calendar</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="privacy.html">Privacy</a></div></footer>'
             "</body></html>\n")
 
 
