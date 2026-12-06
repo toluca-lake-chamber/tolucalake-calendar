@@ -5,7 +5,7 @@ Reads the public feeds (Chamber, HOA, Neighborhood Council), the Google Sheet
 (manual events and recurring rules) if configured, merges them, and writes
 index.html and calendar.ics. Runs nightly in GitHub Actions; can also be run by hand.
 """
-import csv, hashlib, html, io, json, os, re, sys, urllib.request, urllib.parse
+import csv, hashlib, html, io, json, os, re, sys, urllib.request, urllib.parse, mimetypes
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -228,6 +228,58 @@ def expand(rules, existing):
     return out
 
 
+def drive_direct(link):
+    m = re.search(r"/d/([A-Za-z0-9_-]{20,})", link) or re.search(r"[?&]id=([A-Za-z0-9_-]{20,})", link)
+    return "https://drive.google.com/uc?export=download&id=" + m.group(1) if m else link
+
+
+def fetch_image(link):
+    """Download a flyer image into img/ once; return its relative path or None."""
+    url = drive_direct(link.strip())
+    name = "f_" + hashlib.sha1(url.encode()).hexdigest()[:12]
+    for ext in (".jpg", ".png", ".webp", ".gif"):
+        if os.path.exists("img/" + name + ext):
+            return "img/" + name + ext
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            ctype = r.headers.get_content_type()
+            data = r.read(3_000_001)
+        ext = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif"}.get(ctype)
+        if not ext or len(data) > 3_000_000:
+            raise ValueError(f"not an image under 3 MB ({ctype}, {len(data)} bytes)")
+        os.makedirs("img", exist_ok=True)
+        open("img/" + name + ext, "wb").write(data)
+        return "img/" + name + ext
+    except Exception as ex:
+        print(f"WARN flyer {link[:60]} failed: {ex}", file=sys.stderr)
+        return None
+
+
+def apply_featured(events):
+    rows = read_sheet("Featured")
+    if rows is None:
+        return 0
+    n = 0
+    for r in rows:
+        title = (r.get("Title") or "").strip().lower()
+        if not title:
+            continue
+        d = norm_date(r.get("Date"))
+        link = (r.get("Flyer link") or "").strip()
+        hits = [e for e in events if e["title"].strip().lower() == title and (d is None and e["date"] >= TODAY.isoformat() or d and e["date"] == d.isoformat())]
+        if d is None:
+            hits = sorted(hits, key=lambda e: e["date"])[:1]
+        for e in hits:
+            e["featured"] = True
+            n += 1
+            if link and not e.get("img"):
+                img = fetch_image(link)
+                if img:
+                    e["img"] = img
+    return n
+
+
 def in_window(e):
     d = date.fromisoformat(e["end"] or e["date"])
     return WINDOW_BACK <= date.fromisoformat(e["date"]) <= WINDOW_FWD or d >= WINDOW_BACK and date.fromisoformat(e["date"]) <= WINDOW_FWD
@@ -266,6 +318,8 @@ def main():
         if o:
             e.update(o)
         e.pop("uid", None)
+    nfeat = apply_featured(events)
+    status["featured"] = nfeat
     events.sort(key=lambda e: (e["date"], e["time"] or "", e["title"]))
     json.dump(events, open("data/events.json", "w", encoding="utf-8"), indent=0, ensure_ascii=False)
 
@@ -279,8 +333,17 @@ def main():
     ics_url = site + "calendar.ics"
     tpl = tpl.replace("__ICS__", ics_url).replace("__WEBCAL__", "webcal://" + ics_url.split("://", 1)[1])
     tpl = tpl.replace("__GOOGLE__", "https://calendar.google.com/calendar/r?cid=" + urllib.parse.quote("webcal://" + ics_url.split("://", 1)[1], safe=""))
-    stamp = datetime.now(LA).strftime("%B %-d, %Y at %-I:%M %p").replace("AM", "am").replace("PM", "pm")
-    tpl = tpl.replace("Pulled from their public calendar feeds on December 5, 2026.", f"Updated nightly from their public calendar feeds. Last updated {stamp} Pacific.")
+    digest = hashlib.sha1(json.dumps(events, sort_keys=True).encode()).hexdigest()
+    try:
+        st = json.load(open("data/status.json"))
+    except Exception:
+        st = {}
+    if st.get("hash") != digest:
+        st = {"hash": digest, "stamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        json.dump(st, open("data/status.json", "w"))
+    changed = datetime.fromisoformat(st["stamp"]).astimezone(LA)
+    stamp = changed.strftime("%B %-d, %Y at %-I:%M %p").replace("AM", "am").replace("PM", "pm")
+    tpl = tpl.replace("Pulled from their public calendar feeds on December 5, 2026.", f"Checked every hour against their public calendar feeds. Last change {stamp} Pacific.")
     tpl = tpl.replace("__REFRESH__", CFG.get("refresh_url", ""))
     noindex = '<meta name="robots" content="noindex">' if CFG.get("noindex", True) else ""
     head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
@@ -289,7 +352,7 @@ def main():
     assert tpl.count('<header class="band">') == 1
     page = head + tpl.replace('<header class="band">', '</head><body><header class="band">') + "\n</body></html>\n"
     open("index.html", "w", encoding="utf-8").write(page)
-    open("calendar.ics", "w", encoding="utf-8", newline="").write(make_ics(events))
+    open("calendar.ics", "w", encoding="utf-8", newline="").write(make_ics(events, st["stamp"]))
     make_pages(bool(CFG.get("noindex", True)))
     print("built", len(events), "events", status)
 
@@ -312,8 +375,8 @@ def fold(line):
     return "\r\n ".join(out)
 
 
-def make_ics(events):
-    now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+def make_ics(events, stamp_iso):
+    now = datetime.fromisoformat(stamp_iso).astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     names = {"chamber": "Toluca Lake Chamber", "hoa": "Toluca Lake HOA", "gtlnc": "Neighborhood Council", "manual": "Other events"}
     names.update(dict(EXTRA))
     L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Toluca Lake Chamber of Commerce//Community Calendar//EN",
@@ -378,7 +441,7 @@ def page_shell(title, body, noindex):
 def make_pages(noindex):
     em = CFG["contact_email"]
     pub = CFG["publisher"]
-    today = datetime.now(LA).strftime("%B %-d, %Y")
+    today = CFG.get("pages_reviewed", "December 6, 2026")
     acc = f"""<p class="upd">Last reviewed {today}.</p>
 <p>The {pub} wants everyone in the community to be able to use this calendar. We are working to make it usable with a keyboard, a screen reader, a phone, and magnified text, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
 <h2>What we have done</h2>
@@ -417,6 +480,8 @@ def make_pages(noindex):
 <p>When you choose to open a map, add an event to your Google or Outlook calendar, or visit an event page, you leave this site. Those sites have their own privacy practices.</p>
 <h2>Subscribing to the calendar</h2>
 <p>If you subscribe in your own calendar app, your app downloads our calendar file from time to time. We do not keep a list of subscribers.</p>
+<h2>Place suggestions in the event form</h2>
+<p>When you type at least three characters in the "Where" box of the event form, what you typed is sent to Photon (photon.komoot.io), a free place-search service that uses OpenStreetMap data, so it can suggest addresses. Photon receives what you typed and your IP address. Nothing is sent until you start typing, and you can ignore the suggestions and type the address yourself.</p>
 <h2>Submitting an event</h2>
 <p>The "Add your event" form on this page does not send anything anywhere yet. If that changes, we will say here what is collected and why before it starts.</p>
 <h2>Questions</h2>

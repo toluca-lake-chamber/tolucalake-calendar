@@ -1,8 +1,8 @@
-name: Nightly build
+name: Hourly build
 
 on:
   schedule:
-    - cron: "15 10 * * *"   # about 2:15 am Pacific
+    - cron: "7 * * * *"   # every hour, at 7 minutes past
   workflow_dispatch:
   push:
     paths:
