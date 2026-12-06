@@ -18,8 +18,9 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);padding-blo
 .band h1{color:var(--ink);margin:10px 0 6px}.band .sub{color:var(--muted);margin:0}
 .since{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .top{display:flex;justify-content:flex-end;align-items:center;gap:12px}
-.tbtn{font:600 13px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.tbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.hrow h1{margin:0 0 6px}
+.tbtn{flex:none;display:grid;place-items:center;width:40px;height:40px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:50%;padding:0;cursor:pointer}
+.tbtn .sun{display:none}.tbtn[aria-pressed="true"] .sun{display:block}.tbtn[aria-pressed="true"] .moon{display:none}
 .tbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .up{font:700 22px var(--head);margin:30px 0 4px}
 .mock{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--busy);background:var(--busy-bg);padding:5px 8px;border-radius:4px}
@@ -204,13 +205,13 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
 .card summary:focus-visible,.moreb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .moreb{margin:16px 0 0;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 13px var(--body);cursor:pointer}
 </style>
-</head><body><header class="band"><div class="in"><div class="top"><button type="button" id="theme" class="tbtn" aria-pressed="false">Dark mode</button></div><h1>Toluca Lake Community Calendar</h1><p class="sub">What is happening in the Village, in one place.</p></div></header>
+</head><body><header class="band"><div class="in"><div class="hrow"><h1>Toluca Lake Community Calendar</h1><button type="button" id="theme" class="tbtn" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div><p class="sub">What is happening in the Village, in one place.</p></div></header>
 <div class="wrap">
  <div class="grid">
   <main>
    <div id="feat"></div>
-   <div class="chips" id="chips" role="group" aria-label="Filter by source"></div>
    <div id="month"></div>
+   <div class="chips" id="chips" role="group" aria-label="Filter by source" style="margin-top:18px"></div>
    <div id="ongoing"></div>
    <h2 class="up" id="uph">Coming up in the next 30 days</h2>
    <div id="days"></div>
@@ -246,7 +247,7 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
  </div>
  <div id="dt" hidden role="dialog" aria-modal="true" aria-labelledby="dt-h"><div class="box" id="dt-b"></div></div>
  <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Event flyer"><button type="button" id="lbx">Close</button><img id="lbi" alt=""></div>
- <footer class="foot">Sources: <a href="https://www.tolucalakechamber.com/events" style="color:var(--accent)">Toluca Lake Chamber</a>, <a href="https://tolucalakehoa.org/events/" style="color:var(--accent)">Toluca Lake HOA</a>, <a href="https://www.gtlnc.org/" style="color:var(--accent)">Greater Toluca Lake Neighborhood Council</a>. Pulled from their public calendar feeds on December 5, 2026. Other events, from hand entry or submissions, show under Other events. U.S. holidays and monthly board meetings (Chamber: second Tuesday, none in December; Neighborhood Council: third Tuesday) are generated from set rules, not pulled from a feed. Event times and places come from each source and are not checked.<br><strong>A Project of the Toluca Lake Chamber of Commerce</strong></footer>
+ <footer class="foot"><strong>A Project of the Toluca Lake Chamber of Commerce</strong><br>Sources: <a href="https://www.tolucalakechamber.com/events" style="color:var(--accent)">Toluca Lake Chamber</a>, <a href="https://tolucalakehoa.org/events/" style="color:var(--accent)">Toluca Lake HOA</a>, <a href="https://www.gtlnc.org/" style="color:var(--accent)">Greater Toluca Lake Neighborhood Council</a>. Pulled from their public calendar feeds on December 5, 2026. Other events, from hand entry or submissions, show under Other events. U.S. holidays and monthly board meetings (Chamber: second Tuesday, none in December; Neighborhood Council: third Tuesday) are generated from set rules, not pulled from a feed. Event times and places come from each source and are not checked.</footer>
 </div>
 <script>
 var EV=[{"src":"chamber","title":"Annual Membership Meeting","date":"2026-12-07","time":"17:00","etime":"20:00","end":"2026-12-07","place":"Garry Marshall Theatre, 4252 W Riverside Dr, Burbank CA 91505, US","url":"https://tolucalakechamber.com/events/mw-6ad154f76a5d29f7c101ffaf","img":"img/ch.jpg","chk":{"s":"ok","t":"Flyer says Monday, December 7, 2026. That date is a Monday.","by":"flyer"},"featured":true},{"src":"manual","title":"Universal Community Holiday Celebration (invite only)","date":"2026-12-07","time":"17:30","end":"2026-12-07","place":"Universal Studios Hollywood, until 10 pm","url":"","chk":{"s":"ok","t":"Invitation says Monday, December 7, 2026. That date is a Monday.","by":"invitation"}},{"src":"hoa","title":"Holiday Home Tour","date":"2026-12-12","time":"10:00","end":"2026-12-12","place":"","url":"https://tolucalakehoa.org/hoa-event/holiday-home-tour/"},{"src":"gtlnc","title":"Let it Snow","date":"2026-12-12","time":"16:00","end":"2026-12-12","place":"","url":"https://www.gtlnc.org/event/let-it-snow/","img":"img/ls.jpg","chk":{"s":"ok","t":"Flyer says Saturday, December 12, 2026. That date is a Saturday.","by":"flyer"}},{"src":"gtlnc","title":"Board Meeting","date":"2027-01-19","time":"18:30","end":"2027-01-19","place":"Toluca Lake Elementary School, 4840 Cahuenga Boulevard, Toluca Lake","url":"https://www.gtlnc.org/event/board-meeting-16/","img":"img/bm.jpg","chk":{"s":"ok","t":"Source says the third Tuesday; January 19, 2027 is the third Tuesday.","by":"source text"}},{"src":"gtlnc","title":"GTLNC Elections","date":"2027-05-06","time":null,"end":"2027-05-07","place":"","url":"https://www.gtlnc.org/event/gtlnc-elections/","img":"img/el.jpg"}];
