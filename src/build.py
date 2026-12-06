@@ -309,11 +309,6 @@ def main():
     else:
         status["sheet"] = len(manual)
     events += [e for e in manual if in_window(e)]
-    # one-off events entered before the Sheet existed: keep until their date passes
-    have = {(e["title"], e["date"]) for e in events}
-    for e in json.load(open("data/manual_fallback.json", encoding="utf-8")):
-        if (e["title"], e["date"]) not in have and date.fromisoformat(e["end"] or e["date"]) >= TODAY:
-            events.append(e)
     events += expand(recurring_rules(), events)
     ov = json.load(open("data/overrides.json", encoding="utf-8"))
     for e in events:

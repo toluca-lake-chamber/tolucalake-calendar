@@ -7,13 +7,6 @@
    "by": "flyer"
   }
  },
- "Universal Community Holiday Celebration (invite only)|2026-12-07": {
-  "chk": {
-   "s": "ok",
-   "t": "Invitation says Monday, December 7, 2026. That date is a Monday.",
-   "by": "invitation"
-  }
- },
  "https://www.gtlnc.org/event/let-it-snow/": {
   "img": "img/ls.jpg",
   "chk": {
