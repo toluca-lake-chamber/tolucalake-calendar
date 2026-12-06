@@ -121,7 +121,7 @@ def norm_time(s):
     s = (s or "").strip()
     if not s:
         return None
-    for fmt in ("%H:%M", "%I:%M %p", "%I %p", "%I:%M%p", "%I%p", "%H:%M:%S"):
+    for fmt in ("%H:%M", "%I:%M %p", "%I %p", "%I:%M%p", "%I%p", "%H:%M:%S", "%I:%M:%S %p"):
         try:
             return datetime.strptime(s.upper(), fmt).strftime("%H:%M")
         except ValueError:
@@ -178,6 +178,7 @@ def sheet_events():
             "time": t, "etime": te,
             "end": (end + timedelta(days=1)).isoformat() if not t and end != d else end.isoformat(),
             "place": (r.get("Place") or "").strip(), "url": (r.get("Link") or "").strip(),
+            "_flyer": (r.get("Flyer link") or "").strip(),
         })
     return out
 
@@ -265,6 +266,8 @@ def apply_featured(events):
         title = (r.get("Title") or "").strip().lower()
         if not title:
             continue
+        if "Featured" in r and (r.get("Featured") or "").strip().lower() not in ("yes", "y", "true", "x"):
+            continue
         d = norm_date(r.get("Date"))
         link = (r.get("Flyer link") or "").strip()
         hits = [e for e in events if e["title"].strip().lower() == title and (d is None and e["date"] >= TODAY.isoformat() or d and e["date"] == d.isoformat())]
@@ -318,6 +321,12 @@ def main():
         if o:
             e.update(o)
         e.pop("uid", None)
+    for e in events:
+        fl = e.pop("_flyer", "")
+        if fl and not e.get("img"):
+            img = fetch_image(fl)
+            if img:
+                e["img"] = img
     nfeat = apply_featured(events)
     status["featured"] = nfeat
     events.sort(key=lambda e: (e["date"], e["time"] or "", e["title"]))
@@ -345,6 +354,7 @@ def main():
     stamp = changed.strftime("%B %-d, %Y at %-I:%M %p").replace("AM", "am").replace("PM", "pm")
     tpl = tpl.replace("Pulled from their public calendar feeds on December 5, 2026.", f"Checked every hour against their public calendar feeds. Last change {stamp} Pacific.")
     tpl = tpl.replace("__REFRESH__", CFG.get("refresh_url", ""))
+    tpl = tpl.replace("__SUBMIT__", CFG.get("submit_url", "")).replace("__CONTACT__", CFG["contact_email"])
     noindex = '<meta name="robots" content="noindex">' if CFG.get("noindex", True) else ""
     head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
             'content="width=device-width,initial-scale=1,viewport-fit=cover">' + noindex +
@@ -464,6 +474,12 @@ def make_pages(noindex):
 <h2>Tell us about a problem</h2>
 <p>If something on this site is hard to use, or you need an event's details in another form, please email <a href="mailto:{em}">{em}</a>. Tell us the page, what you were trying to do, and what got in the way. We aim to reply within five business days.</p>
 <p>This statement describes our effort and is not a guarantee that every part of the site meets every guideline.</p>"""
+    if CFG.get("submit_url"):
+        sub_text = ("<p>If you use the \"Add your event\" form, we collect the event details you enter (name, date, time, place and link), your name, your email address, and a flyer image if you attach one. We use your name and email only so the Chamber can contact you about the event. They are never shown on the calendar.</p>"
+                    "<p>Your submission is sent to a Google Apps Script run by the Chamber. It is stored in the Chamber's Google Sheet and Google Drive and emailed to the Chamber administrator, who reviews it before anything is published. Event details and a flyer you send become public if the Chamber approves the event. Your name and email stay in a private spreadsheet. We keep submissions for as long as the calendar needs them, and you can ask us to delete yours at any time.</p>"
+                    "<p>The form also has a hidden field and a per-hour limit to catch automated spam.</p>")
+    else:
+        sub_text = "<p>The \"Add your event\" form on this page does not send anything anywhere yet. If that changes, we will say here what is collected and why before it starts.</p>"
     prv = f"""<p class="upd">Last reviewed {today}.</p>
 <p>This calendar is a project of the {pub}. We collect as little information as we can.</p>
 <h2>What we do not do</h2>
@@ -483,7 +499,7 @@ def make_pages(noindex):
 <h2>Place suggestions in the event form</h2>
 <p>When you type at least three characters in the "Where" box of the event form, what you typed is sent to Photon (photon.komoot.io), a free place-search service that uses OpenStreetMap data, so it can suggest addresses. Photon receives what you typed and your IP address. Nothing is sent until you start typing, and you can ignore the suggestions and type the address yourself.</p>
 <h2>Submitting an event</h2>
-<p>The "Add your event" form on this page does not send anything anywhere yet. If that changes, we will say here what is collected and why before it starts.</p>
+{sub_text}
 <h2>Questions</h2>
 <p>Email <a href="mailto:{em}">{em}</a>.</p>"""
     open("accessibility.html", "w", encoding="utf-8").write(page_shell("Accessibility", acc, noindex))

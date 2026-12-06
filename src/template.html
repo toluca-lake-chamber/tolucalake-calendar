@@ -188,6 +188,7 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
 .pl li{padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1.35}
 .pl li small{display:block;color:var(--muted);font-size:12.5px}
 .pl li[aria-selected="true"],.pl li:hover{background:var(--bg);outline:1px solid var(--accent);outline-offset:-1px}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .subl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .pill{display:inline-block;font:600 13px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none}
 .pill:hover{border-color:var(--accent)}
@@ -226,7 +227,7 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
   <aside class="side">
    <section class="card">
     <details id="addd" open><summary><h2>Add your event</h2></summary>
-    <p>Submissions would be reviewed before they appear. In this mockup, a submission is added to your own view only and is not sent anywhere.</p>
+    <p id="subintro">Submissions would be reviewed before they appear. In this mockup, a submission is added to your own view only and is not sent anywhere.</p>
     <form class="f" id="sub">
      <div><label for="f-t">Event name</label><input id="f-t" required></div>
      <div><label for="f-g">Group</label><select id="f-g"></select><input id="f-gn" placeholder="New group name" hidden style="margin-top:6px"></div>
@@ -234,7 +235,12 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
      <div><label for="f-w">Where</label><div class="dpwrap"><input id="f-w" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-wl" autocomplete="off" placeholder="Start typing a place or address"><ul class="pl" id="f-wl" role="listbox" aria-label="Place suggestions" hidden></ul></div><div class="note" id="f-wn" role="status">Suggestions come from Photon, using OpenStreetMap data. You can also type the address yourself.</div></div>
      <div><label for="f-u">Link</label><input id="f-u" inputmode="url"></div>
      <div><label for="f-i">Flyer or image</label><input id="f-i" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><div class="imgprev" id="f-ip" hidden><img id="f-ipi" alt="Preview of the chosen flyer"><button type="button" id="f-ipx">Remove</button></div><div class="note" id="f-ie" role="alert"></div></div>
-     <div><label class="chkl" for="f-p"><input type="checkbox" id="f-p"> Promote this event</label><div class="note">Promoted events appear in a Featured strip at the top of the calendar. Placement fees would be set by the calendar owner. Nothing is charged in this mockup.</div></div>
+     <div><label class="chkl" for="f-p"><input type="checkbox" id="f-p"> Request to feature this event</label><div class="note">Featured events appear in a strip at the top of the calendar. The Chamber decides which events are featured.</div></div>
+     <div id="f-live" hidden>
+      <div><label for="f-n">Your name</label><input id="f-n" autocomplete="name" maxlength="80"></div>
+      <div><label for="f-e">Your email</label><input id="f-e" type="email" autocomplete="email" maxlength="120"><div class="note">So the Chamber can follow up. It is never shown on the calendar.</div></div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" tabindex="-1" autocomplete="off"></div>
+     </div>
      <button type="submit">Submit for review</button>
      <div class="note" id="subnote" role="status"></div>
     </form>
@@ -263,6 +269,7 @@ var EV=/*EVENTS*/[];
 var SRC={chamber:{n:"Toluca Lake Chamber",c:"var(--c-chamber)"},hoa:{n:"Toluca Lake HOA",c:"var(--c-hoa)"},gtlnc:{n:"Neighborhood Council",c:"var(--c-gtlnc)"},manual:{n:"Other events",c:"var(--c-manual)"},holiday:{n:"US holidays",c:"var(--c-hol)"}};
 var on={chamber:true,hoa:true,gtlnc:true,manual:true,holiday:true};
 /*GROUPS*/
+var SUBMIT="__SUBMIT__",LIVE=/^https:\/\//.test(SUBMIT),CONTACT_MAIL="__CONTACT__";
 var DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONF=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -433,7 +440,7 @@ function closePk(){document.getElementById("dp").hidden=true;document.getElement
 function buildGroups(sel){var s=document.getElementById("f-g");var keep=sel||s.value||"manual";s.textContent="";
  var o=el("option",null,"No group (Other events)");o.value="manual";s.appendChild(o);
  Object.keys(SRC).forEach(function(k){if(k==="manual"||k==="holiday")return;var p=el("option",null,SRC[k].n);p.value=k;s.appendChild(p)});
- var n=el("option",null,"New group\u2026");n.value="__new";s.appendChild(n);s.value=SRC[keep]||keep==="__new"?keep:"manual"}
+ if(!LIVE){var n=el("option",null,"New group\u2026");n.value="__new";s.appendChild(n)}s.value=SRC[keep]||keep==="__new"?keep:"manual"}
 buildGroups();
 document.getElementById("f-g").addEventListener("change",function(){var g=document.getElementById("f-gn");g.hidden=this.value!=="__new";if(!g.hidden)g.focus()});
 var upImg=null;
@@ -445,7 +452,19 @@ document.getElementById("f-i").addEventListener("change",function(){var f=this.f
  if(f.size>8*1024*1024){clearImg();er.textContent="That file is over 8 MB. Choose a smaller image.";return}
  function use(u){upImg=u;var p=document.getElementById("f-ipi");p.src=u;document.getElementById("f-ip").hidden=false}
  if(window.URL&&URL.createObjectURL)use(URL.createObjectURL(f));else{var r=new FileReader();r.onload=function(){use(r.result)};r.readAsDataURL(f)}});
+var sending=false;
+if(LIVE){document.getElementById("f-live").hidden=false;document.getElementById("f-n").required=true;document.getElementById("f-e").required=true;document.getElementById("subintro").textContent="Send us an event and the Chamber will review it. Approved events appear on the calendar within about an hour. Name and email are for the Chamber only."}
+function jpegOf(file,max,q,cb){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var sc=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL("image/jpeg",q).split(",")[1])};img.onerror=function(){URL.revokeObjectURL(u);cb(null)};img.src=u}
+function sendLive(form,t,d,w,u,gv){var note=document.getElementById("subnote"),btn=form.querySelector('button[type="submit"]');
+ var nm=document.getElementById("f-n").value.trim(),em=document.getElementById("f-e").value.trim();
+ if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){note.textContent="Add your name and a valid email address.";return}
+ if(sending)return;sending=true;btn.disabled=true;note.textContent="Sending\u2026";
+ var file=document.getElementById("f-i").files&&document.getElementById("f-i").files[0];
+ function go(fl){var body={t:t,g:SRC[gv]?SRC[gv].n:"Other events",d:d.slice(0,10),tm:d.length>10?d.slice(11,16):"",w:w,u:u,feature:document.getElementById("f-p").checked,name:nm,email:em,hp:document.getElementById("f-hp").value,ts:Date.now()};if(fl)body.flyer={type:"image/jpeg",name:"flyer.jpg",data:fl};
+  fetch(SUBMIT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){note.textContent="Thank you. Your event was sent to the Chamber for review.";form.reset();document.getElementById("f-gn").hidden=true;buildGroups("manual");resetPicker();clearImg();setTimeout(function(){sending=false;btn.disabled=false},30000)}else{throw new Error((j&&j.error)||"failed")}}).catch(function(){note.textContent="Sorry, that did not send. Please try again, or email "+CONTACT_MAIL+".";sending=false;btn.disabled=false})}
+ if(file){jpegOf(file,1600,.85,function(b){if(b&&b.length>2800000)jpegOf(file,1200,.7,function(b2){go(b2)});else go(b)})}else go(null)}
 document.getElementById("sub").addEventListener("submit",function(ev){ev.preventDefault();
+ if(LIVE){var gv0=document.getElementById("f-g").value;var t0=document.getElementById("f-t").value.trim(),d0=document.getElementById("f-d").value;if(!t0||!d0){document.getElementById("subnote").textContent="Add a name and a date.";return}sendLive(this,t0,d0,document.getElementById("f-w").value.trim(),document.getElementById("f-u").value.trim(),gv0);return}
  var t=document.getElementById("f-t").value.trim(),d=document.getElementById("f-d").value,w=document.getElementById("f-w").value.trim(),u=document.getElementById("f-u").value.trim();
  if(!t||!d){document.getElementById("subnote").textContent="Add a name and a date.";return}
  var gv=document.getElementById("f-g").value,gn=document.getElementById("f-gn").value.trim();
