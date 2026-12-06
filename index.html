@@ -271,7 +271,7 @@ var EV=[{"src": "chamber", "title": "Annual Membership Meeting", "date": "2026-1
 var SRC={chamber:{n:"Toluca Lake Chamber",c:"var(--c-chamber)"},hoa:{n:"Toluca Lake HOA",c:"var(--c-hoa)"},gtlnc:{n:"Neighborhood Council",c:"var(--c-gtlnc)"},manual:{n:"Other events",c:"var(--c-manual)"},holiday:{n:"US holidays",c:"var(--c-hol)"}};
 var on={chamber:true,hoa:true,gtlnc:true,manual:true,holiday:true};
 
-var SUBMIT="",LIVE=/^https:\/\//.test(SUBMIT),CONTACT_MAIL="cfo@tolucalakechamber.com";
+var SUBMIT="https://script.google.com/macros/s/AKfycbxCe_7m9S8CE7bBgVCkwuugRelF5qV4MGSZA401vsj6NZn0slccNXFbZ6K7OIi3QmXyjw/exec",LIVE=/^https:\/\//.test(SUBMIT),CONTACT_MAIL="cfo@tolucalakechamber.com";
 var DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONF=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
