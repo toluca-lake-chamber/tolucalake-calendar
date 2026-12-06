@@ -186,6 +186,10 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
 .addr code{font:600 13px var(--body);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 9px;user-select:all;word-break:break-all}
 .addr button{font:600 12px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
 .card .addr{margin-top:2px}
+.subl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.pill{display:inline-block;font:600 13px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none}
+.pill:hover{border-color:var(--accent)}
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .foot{margin-top:28px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
 .empty{color:var(--muted);padding:24px 0}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -241,7 +245,10 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
    </section>
    <section class="card">
     <h2>Subscribe</h2>
-    <p>Once the site is hosted, one link will add this whole calendar to Google, Apple or Outlook Calendar and keep it up to date. Not live in this mockup.</p>
+    <p>Add this calendar to your own calendar app and it stays up to date by itself. New events can take up to a day to appear.</p>
+    <p class="subl"><a class="pill" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Ftoluca-lake-chamber.github.io%2Ftolucalake-calendar%2Fcalendar.ics" target="_blank" rel="noopener">Add to Google Calendar</a><a class="pill" href="webcal://toluca-lake-chamber.github.io/tolucalake-calendar/calendar.ics">Apple or Outlook</a></p>
+    <p class="note" style="margin:10px 0 6px">Or copy the feed address:</p>
+    <div class="addr"><code id="ics-a">https://toluca-lake-chamber.github.io/tolucalake-calendar/calendar.ics</code><button type="button" id="ics-c">Copy</button></div>
    </section>
   </aside>
  </div>
@@ -495,7 +502,7 @@ function openDt(e,from){dtFrom=from||null;var box=document.getElementById("dt-b"
 function copyTxt(t,node,btn){var done=function(){var o=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=o},1500)};
  var fb=function(){try{var r=document.createRange();r.selectNodeContents(node);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r)}catch(x){}};
  try{navigator.clipboard.writeText(t).then(done,fb)}catch(x){fb()}}
-document.getElementById("ct-a").textContent=CONTACT;document.getElementById("ct-c").onclick=function(){copyTxt(CONTACT,document.getElementById("ct-a"),this)};
+document.getElementById("ics-c").onclick=function(){copyTxt(document.getElementById("ics-a").textContent,document.getElementById("ics-a"),this)};document.getElementById("ct-a").textContent=CONTACT;document.getElementById("ct-c").onclick=function(){copyTxt(CONTACT,document.getElementById("ct-a"),this)};
 document.getElementById("dt").onclick=function(ev){if(ev.target.id==="dt")closeDt()};
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!document.getElementById("dt").hidden&&document.getElementById("lb").hidden)closeDt()});
 buildChips();render();

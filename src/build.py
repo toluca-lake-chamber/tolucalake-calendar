@@ -108,7 +108,10 @@ def read_sheet(tab):
     url = f"https://docs.google.com/spreadsheets/d/{sid}/gviz/tq?tqx=out:csv&sheet={urllib.parse.quote(tab)}"
     try:
         txt = fetch(url)
-        return list(csv.DictReader(io.StringIO(txt)))
+        rd = csv.DictReader(io.StringIO(txt))
+        if "Title" not in (rd.fieldnames or []):  # sign-in page or wrong tab, not data
+            raise ValueError("sheet did not return the expected columns")
+        return list(rd)
     except Exception as ex:
         print(f"WARN sheet tab {tab} failed: {ex}", file=sys.stderr)
         return None
@@ -268,6 +271,10 @@ def main():
     for i, (k, n) in enumerate(EXTRA):
         grp += f'SRC.{k}={{n:{json.dumps(n)},c:"var(--c-x{i + 1})"}};on.{k}=true;'
     tpl = tpl.replace("/*GROUPS*/", grp)
+    site = CFG["site_url"].rstrip("/") + "/"
+    ics_url = site + "calendar.ics"
+    tpl = tpl.replace("__ICS__", ics_url).replace("__WEBCAL__", "webcal://" + ics_url.split("://", 1)[1])
+    tpl = tpl.replace("__GOOGLE__", "https://calendar.google.com/calendar/r?cid=" + urllib.parse.quote("webcal://" + ics_url.split("://", 1)[1], safe=""))
     stamp = datetime.now(LA).strftime("%B %-d, %Y")
     tpl = tpl.replace("Pulled from their public calendar feeds on December 5, 2026.", f"Updated nightly from their public calendar feeds. Last updated {stamp}.")
     noindex = '<meta name="robots" content="noindex">' if CFG.get("noindex", True) else ""
