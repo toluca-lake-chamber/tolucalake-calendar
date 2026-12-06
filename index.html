@@ -379,7 +379,6 @@ function renderFeat(){var box=document.getElementById("feat");box.textContent=""
   var m2=el("div","meta",SRC[e.src].n+(e.pending?" \u00b7 pending review":""));b.appendChild(m2);c.appendChild(b);row.appendChild(c)});
  w.appendChild(row);box.appendChild(w)}
 document.getElementById("moreb").onclick=function(){span+=30;renderList()};
-var addd=document.getElementById("addd");if(window.matchMedia("(max-width:820px)").matches)addd.open=false;
 function render(){renderFeat();renderRunning();renderList();renderMonth()}
 var chips=document.getElementById("chips");
 function buildChips(){chips.textContent="";Object.keys(SRC).forEach(function(k){var n=EV.filter(function(e){return e.src===k&&e.last>=today&&e.date<=iso(addDays(pd(today),30))}).length;var b=el("button","chip");b.type="button";b.style.setProperty("--c",SRC[k].c);b.setAttribute("aria-pressed",String(on[k]));b.appendChild(el("i"));b.appendChild(document.createTextNode(SRC[k].n));
