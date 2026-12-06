@@ -131,7 +131,7 @@ h1{font:700 clamp(28px,5vw,40px)/1.1 var(--head);margin:10px 0 6px;text-wrap:bal
 .mg .cell.sel{box-shadow:inset 0 0 0 2px var(--accent)}
 .mg .n{font:600 12px var(--body);align-self:flex-start;display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px}
 .mg .cell.today .n{background:var(--accent);color:var(--accent-ink)}
-.mg .t{display:block;font:500 11.5px/1.25 var(--body);margin-top:3px;padding-left:5px;border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;font:500 11.5px/1.25 var(--body);margin-top:3px;padding-left:5px;border-left:3px solid var(--c);white-space:normal;overflow:hidden;overflow-wrap:anywhere}
 .mg .more{display:block;font:600 11px var(--body);color:var(--muted);margin-top:3px}
 .mg .dots{display:none;gap:3px;margin-top:4px;flex-wrap:wrap}
 .mg .dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
