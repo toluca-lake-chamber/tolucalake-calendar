@@ -353,6 +353,10 @@ def main():
     noindex = '<meta name="robots" content="noindex">' if CFG.get("noindex", True) else ""
     head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
             'content="width=device-width,initial-scale=1,viewport-fit=cover">' + noindex +
+            '<meta name="description" content="Events and meetings in and around Toluca Lake, California, in one place.">'
+            '<meta name="theme-color" content="#00563f"><meta property="og:title" content="Toluca Lake Community Calendar">'
+            '<meta property="og:description" content="Events and meetings in and around Toluca Lake, California, in one place.">'
+            '<link rel="icon" href="favicon.svg" type="image/svg+xml">' +
             '<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
     assert tpl.count('<header class="band">') == 1
     page = head + tpl.replace('<header class="band">', '</head><body><header class="band">') + "\n</body></html>\n"
@@ -435,7 +439,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 def page_shell(title, body, noindex):
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            + robots + "<title>" + title + ' | Toluca Lake Community Calendar</title><link rel="stylesheet" href="fonts/fonts.css"><style>'
+            + robots + "<title>" + title + ' | Toluca Lake Community Calendar</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><style>'
             + PAGE_CSS + '</style><script>try{var t=localStorage.getItem("tlcal-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body>'
             '<header><div class="in"><a class="back" href="./">&larr; Back to the calendar</a><h1>' + title + '</h1></div></header>'
             '<main><div class="in">' + body + '</div></main>'
