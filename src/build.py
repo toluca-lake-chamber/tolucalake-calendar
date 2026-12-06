@@ -178,7 +178,6 @@ def sheet_events():
             "time": t, "etime": te,
             "end": (end + timedelta(days=1)).isoformat() if not t and end != d else end.isoformat(),
             "place": (r.get("Place") or "").strip(), "url": (r.get("Link") or "").strip(),
-            "featured": (r.get("Featured") or "").strip().lower() in ("yes", "y", "true", "x"),
         })
     return out
 
@@ -255,6 +254,11 @@ def main():
     else:
         status["sheet"] = len(manual)
     events += [e for e in manual if in_window(e)]
+    # one-off events entered before the Sheet existed: keep until their date passes
+    have = {(e["title"], e["date"]) for e in events}
+    for e in json.load(open("data/manual_fallback.json", encoding="utf-8")):
+        if (e["title"], e["date"]) not in have and date.fromisoformat(e["end"] or e["date"]) >= TODAY:
+            events.append(e)
     events += expand(recurring_rules(), events)
     ov = json.load(open("data/overrides.json", encoding="utf-8"))
     for e in events:
@@ -275,8 +279,9 @@ def main():
     ics_url = site + "calendar.ics"
     tpl = tpl.replace("__ICS__", ics_url).replace("__WEBCAL__", "webcal://" + ics_url.split("://", 1)[1])
     tpl = tpl.replace("__GOOGLE__", "https://calendar.google.com/calendar/r?cid=" + urllib.parse.quote("webcal://" + ics_url.split("://", 1)[1], safe=""))
-    stamp = datetime.now(LA).strftime("%B %-d, %Y")
-    tpl = tpl.replace("Pulled from their public calendar feeds on December 5, 2026.", f"Updated nightly from their public calendar feeds. Last updated {stamp}.")
+    stamp = datetime.now(LA).strftime("%B %-d, %Y at %-I:%M %p").replace("AM", "am").replace("PM", "pm")
+    tpl = tpl.replace("Pulled from their public calendar feeds on December 5, 2026.", f"Updated nightly from their public calendar feeds. Last updated {stamp} Pacific.")
+    tpl = tpl.replace("__REFRESH__", CFG.get("refresh_url", ""))
     noindex = '<meta name="robots" content="noindex">' if CFG.get("noindex", True) else ""
     head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
             'content="width=device-width,initial-scale=1,viewport-fit=cover">' + noindex +
