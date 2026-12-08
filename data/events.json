@@ -10,6 +10,16 @@
 "url": ""
 },
 {
+"src": "g_tolucalakegardenclub",
+"title": "Garden ClubHoliday Party",
+"date": "2026-12-10",
+"time": null,
+"etime": null,
+"end": "2026-12-10",
+"place": "",
+"url": ""
+},
+{
 "src": "hoa",
 "title": "Holiday Home Tour",
 "date": "2026-12-12",
@@ -36,8 +46,19 @@
 }
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2026-12-15",
+"time": "05:30",
+"etime": "08:00",
+"end": "2026-12-15",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2026-12-15",
 "time": "18:30",
 "etime": null,
@@ -48,11 +69,22 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-01-12",
 "time": "17:30",
 "etime": "19:00",
 "end": "2027-01-12",
+"place": "",
+"url": "",
+"recur": true
+},
+{
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-01-19",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-01-19",
 "place": "",
 "url": "",
 "recur": true
@@ -75,7 +107,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-02-09",
 "time": "17:30",
 "etime": "19:00",
@@ -85,8 +117,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-02-16",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-02-16",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-02-16",
 "time": "18:30",
 "etime": null,
@@ -97,7 +140,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-03-09",
 "time": "17:30",
 "etime": "19:00",
@@ -107,8 +150,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-03-16",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-03-16",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-03-16",
 "time": "18:30",
 "etime": null,
@@ -119,7 +173,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-04-13",
 "time": "17:30",
 "etime": "19:00",
@@ -129,8 +183,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-04-20",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-04-20",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-04-20",
 "time": "18:30",
 "etime": null,
@@ -152,7 +217,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-05-11",
 "time": "17:30",
 "etime": "19:00",
@@ -162,8 +227,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-05-18",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-05-18",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-05-18",
 "time": "18:30",
 "etime": null,
@@ -174,7 +250,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-06-08",
 "time": "17:30",
 "etime": "19:00",
@@ -184,8 +260,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-06-15",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-06-15",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-06-15",
 "time": "18:30",
 "etime": null,
@@ -196,7 +283,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-07-13",
 "time": "17:30",
 "etime": "19:00",
@@ -206,8 +293,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-07-20",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-07-20",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-07-20",
 "time": "18:30",
 "etime": null,
@@ -218,7 +316,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-08-10",
 "time": "17:30",
 "etime": "19:00",
@@ -228,8 +326,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-08-17",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-08-17",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-08-17",
 "time": "18:30",
 "etime": null,
@@ -240,7 +349,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-09-14",
 "time": "17:30",
 "etime": "19:00",
@@ -250,8 +359,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-09-21",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-09-21",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-09-21",
 "time": "18:30",
 "etime": null,
@@ -262,7 +382,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-10-12",
 "time": "17:30",
 "etime": "19:00",
@@ -272,8 +392,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-10-19",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-10-19",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-10-19",
 "time": "18:30",
 "etime": null,
@@ -284,7 +415,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2027-11-09",
 "time": "17:30",
 "etime": "19:00",
@@ -294,8 +425,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-11-16",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-11-16",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-11-16",
 "time": "18:30",
 "etime": null,
@@ -305,8 +447,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2027-12-21",
+"time": "05:30",
+"etime": "08:00",
+"end": "2027-12-21",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2027-12-21",
 "time": "18:30",
 "etime": null,
@@ -317,7 +470,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2028-01-11",
 "time": "17:30",
 "etime": "19:00",
@@ -327,8 +480,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2028-01-18",
+"time": "05:30",
+"etime": "08:00",
+"end": "2028-01-18",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2028-01-18",
 "time": "18:30",
 "etime": null,
@@ -339,7 +503,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2028-02-08",
 "time": "17:30",
 "etime": "19:00",
@@ -349,8 +513,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2028-02-15",
+"time": "05:30",
+"etime": "08:00",
+"end": "2028-02-15",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2028-02-15",
 "time": "18:30",
 "etime": null,
@@ -361,7 +536,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2028-03-14",
 "time": "17:30",
 "etime": "19:00",
@@ -371,8 +546,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2028-03-21",
+"time": "05:30",
+"etime": "08:00",
+"end": "2028-03-21",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2028-03-21",
 "time": "18:30",
 "etime": null,
@@ -383,7 +569,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2028-04-11",
 "time": "17:30",
 "etime": "19:00",
@@ -393,8 +579,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2028-04-18",
+"time": "05:30",
+"etime": "08:00",
+"end": "2028-04-18",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2028-04-18",
 "time": "18:30",
 "etime": null,
@@ -405,7 +602,7 @@
 },
 {
 "src": "chamber",
-"title": "Chamber Board Meeting",
+"title": "TL Chamber Board Meeting",
 "date": "2028-05-09",
 "time": "17:30",
 "etime": "19:00",
@@ -415,8 +612,19 @@
 "recur": true
 },
 {
+"src": "chamber",
+"title": "Toluca Tuesdays",
+"date": "2028-05-16",
+"time": "05:30",
+"etime": "08:00",
+"end": "2028-05-16",
+"place": "",
+"url": "",
+"recur": true
+},
+{
 "src": "gtlnc",
-"title": "Board Meeting",
+"title": "GTLNC Board Meeting",
 "date": "2028-05-16",
 "time": "18:30",
 "etime": null,
