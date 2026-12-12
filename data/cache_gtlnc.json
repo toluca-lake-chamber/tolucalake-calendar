@@ -1,1 +1,35 @@
-[]
+[
+{
+"src": "gtlnc",
+"title": "Let it Snow",
+"date": "2026-12-12",
+"time": "16:00",
+"etime": "19:00",
+"end": "2026-12-12",
+"place": "",
+"url": "https://www.gtlnc.org/event/let-it-snow/",
+"uid": "16875-1797091200-1797102000@www.gtlnc.org"
+},
+{
+"src": "gtlnc",
+"title": "Board Meeting",
+"date": "2027-01-19",
+"time": "18:30",
+"etime": "21:00",
+"end": "2027-01-19",
+"place": "Toluca Lake Elementary School, 4840 Cahuenga Boulevard, Toluca Lake",
+"url": "https://www.gtlnc.org/event/board-meeting-16/",
+"uid": "16884-1800383400-1800392400@www.gtlnc.org"
+},
+{
+"src": "gtlnc",
+"title": "GTLNC Elections",
+"date": "2027-05-06",
+"time": null,
+"etime": null,
+"end": "2027-05-07",
+"place": "",
+"url": "https://www.gtlnc.org/event/gtlnc-elections/",
+"uid": "16397-1809561600-1809647999@www.gtlnc.org"
+}
+]
